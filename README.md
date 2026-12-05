@@ -86,3 +86,22 @@ https://github.com/Lox4r/Recipe-app
 ## Project Board
 
 https://github.com/users/Lox4r/projects/8/views/1
+
+## Live Application
+
+https://recipe-app-lox4r.vercel.app
+
+Users can create an account and log in to manage their
+personal recipes and categories.
+
+## Lighthouse Results
+
+| Category       | Score |
+| -------------- | ----- |
+| Performance    | 100   |
+| Accessibility  | 100   |
+| Best Practices | 100   |
+| SEO            | 60    |
+
+Performance, accessibility, and best practices were the
+strongest areas, while SEO remains an area for improvement.
