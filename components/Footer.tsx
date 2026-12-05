@@ -1,7 +1,7 @@
-export default function Footer() {
+﻿export default function Footer() {
   return (
-    <footer className="bg-green-800 p-4 text-center text-white">
-      <p>© 2026 Recipe App</p>
+    <footer className="bg-[#2F6B4F] p-4 text-center text-white">
+      <p>&copy; 2026 Recipe App. All rights reserved.</p>
     </footer>
   );
 }
