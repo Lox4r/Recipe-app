@@ -1,15 +1,15 @@
-import NextAuth from "next-auth";
-import Credentials from "next-auth/providers/credentials";
-import bcrypt from "bcryptjs";
-import { z } from "zod";
-import { getDb } from "@/lib/mongodb";
+import NextAuth from 'next-auth';
+import Credentials from 'next-auth/providers/credentials';
+import bcrypt from 'bcryptjs';
+import { z } from 'zod';
+import { getDb } from '@/lib/mongodb';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
-    strategy: "jwt",
+    strategy: 'jwt',
   },
   pages: {
-    signIn: "/login",
+    signIn: '/login',
   },
   providers: [
     Credentials({
@@ -18,15 +18,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {},
       },
       async authorize(credentials) {
-        const parsed = z.object({
-          email: z.string().email(),
-          password: z.string().min(8).max(72),
-        }).safeParse(credentials);
+        const parsed = z
+          .object({
+            email: z.string().email(),
+            password: z.string().min(8).max(72),
+          })
+          .safeParse(credentials);
 
         if (!parsed.success) return null;
 
         const db = await getDb();
-        const user = await db.collection("users").findOne({
+        const user = await db.collection('users').findOne({
           email: parsed.data.email.toLowerCase().trim(),
         });
 
@@ -34,7 +36,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         const valid = await bcrypt.compare(
           parsed.data.password,
-          user.passwordHash
+          user.passwordHash,
         );
 
         if (!valid) return null;

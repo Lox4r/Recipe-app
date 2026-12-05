@@ -1,42 +1,88 @@
+﻿# Recipe App
 
-# Recipe App
+## Project Description
 
-A web application that allows users to discover,
-create, organize, and manage their favorite recipes.
+Recipe App is a full-stack web application that allows users to create,
+organize, edit, and delete their personal recipes and categories.
+Users can register, log in, and manage their collections through a
+protected dashboard.
+
+## Team
+
+- Logan Oyolo - Developer and Team Leader
+
+This project was completed independently because no teammates
+were available.
 
 ## Technologies
-- Next.js 16
+
+- Next.js App Router
 - TypeScript
+- React
 - Tailwind CSS
-- MongoDB (planned)
-- Authentication (planned)
+- MongoDB
+- Auth.js
+- Zod
+- Prettier
 
-## Planned Features
-- User registration and login
-- Browse and search recipes
-- Create new recipes
-- Edit and delete personal recipes
-- Save favorite recipes
+## Features
 
-## Getting Started
+- User registration, login, and logout
+- Protected pages and API routes
+- Recipe CRUD operations
+- Category CRUD operations
+- Dynamic dashboard with database statistics
+- Responsive design
+- Server-side validation
+- Reusable UI components
 
-Install dependencies:
+## Local Setup
 
-npm install
+1. Clone the repository.
+2. Run `npm install`.
+3. Create a `.env.local` file with the following variables:
 
-Start the development server:
+   MONGODB_URI=your_mongodb_connection_string
+   AUTH_SECRET=your_auth_secret
 
-npm run dev
+4. Run `npm run dev`.
+5. Open http://localhost:3000.
 
-Open http://localhost:3000
+## API Routes
 
-## Project Status
-Week 02 - Project setup and specification.
+| Endpoint                | Methods                | Description       |
+| ----------------------- | ---------------------- | ----------------- |
+| /api/recipes            | GET, POST, PUT, DELETE | Manage recipes    |
+| /api/categories         | GET, POST, PUT, DELETE | Manage categories |
+| /api/auth/[...nextauth] | GET, POST              | Authentication    |
 
-## Course
-WDD 430 - Web Full-Stack Development
-BYU-Idaho
+Recipe and category endpoints require authentication.
+Users can only access and modify their own records.
 
-## Team Members
+## Reusable Components
 
-- Logan Oyolo — Project developer
+- Header
+- Footer
+- CrudManager
+- PageHeading
+- Panel
+
+## Deployment
+
+The application is designed for deployment on Vercel.
+Configure MONGODB_URI and AUTH_SECRET in the Vercel
+environment variables before deploying.
+
+## Known Limitations
+
+- Recipes are private to each user.
+- Categories are stored as text in recipe records.
+- Recipe images and public sharing are not implemented.
+
+## Repository
+
+https://github.com/Lox4r/Recipe-app
+
+## Project Board
+
+https://github.com/users/Lox4r/projects/8/views/1

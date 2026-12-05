@@ -1,22 +1,22 @@
-"use server";
+'use server';
 
-import { signIn, signOut } from "@/auth";
-import { AuthError } from "next-auth";
-import { getDb } from "@/lib/mongodb";
-import bcrypt from "bcryptjs";
-import { redirect } from "next/navigation";
-import { z } from "zod";
+import { signIn, signOut } from '@/auth';
+import { AuthError } from 'next-auth';
+import { getDb } from '@/lib/mongodb';
+import bcrypt from 'bcryptjs';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
 
 export async function login(formData: FormData) {
   try {
-    await signIn("credentials", {
-      email: formData.get("email"),
-      password: formData.get("password"),
-      redirectTo: "/dashboard",
+    await signIn('credentials', {
+      email: formData.get('email'),
+      password: formData.get('password'),
+      redirectTo: '/dashboard',
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      redirect("/login?error=invalid");
+      redirect('/login?error=invalid');
     }
     throw error;
   }
@@ -30,23 +30,23 @@ export async function register(formData: FormData) {
   });
 
   const result = schema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    password: formData.get("password"),
+    name: formData.get('name'),
+    email: formData.get('email'),
+    password: formData.get('password'),
   });
 
   if (!result.success) {
-    redirect("/register?error=invalid");
+    redirect('/register?error=invalid');
   }
 
   const { name, email, password } = result.data;
 
-  if (Buffer.byteLength(password, "utf8") > 72) {
-    redirect("/register?error=invalid");
+  if (Buffer.byteLength(password, 'utf8') > 72) {
+    redirect('/register?error=invalid');
   }
 
   const db = await getDb();
-  const users = db.collection("users");
+  const users = db.collection('users');
 
   await users.createIndex({ email: 1 }, { unique: true });
 
@@ -61,19 +61,19 @@ export async function register(formData: FormData) {
     });
   } catch (error) {
     if (
-      typeof error === "object" &&
+      typeof error === 'object' &&
       error !== null &&
-      "code" in error &&
+      'code' in error &&
       error.code === 11000
     ) {
-      redirect("/register?error=exists");
+      redirect('/register?error=exists');
     }
     throw error;
   }
 
-  redirect("/login?registered=true");
+  redirect('/login?registered=true');
 }
 
 export async function logout() {
-  await signOut({ redirectTo: "/" });
+  await signOut({ redirectTo: '/' });
 }
