@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { logout } from "@/lib/actions";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 async function DashboardContent() {
+  await connection();
   const session = await auth();
 
   if (!session?.user) {
@@ -50,3 +52,4 @@ export default function DashboardPage() {
     </Suspense>
   );
 }
+
